@@ -22,6 +22,7 @@ import os
 
 MIN_CHARS = 1
 MAX_CHARS = 140
+MIN_WORDS = 3
 
 ENTRY = (
     "I would've been on time, but I stopped to buy you coffee "
@@ -39,8 +40,10 @@ def validate(candidate: str) -> None:
         raise ValueError(
             f"entry is {chars} characters, outside {MIN_CHARS}..{MAX_CHARS}"
         )
-    if len(candidate.split()) < 3:
+    if len(candidate.split()) < MIN_WORDS:
         raise ValueError("entry must read as a full excuse, not a fragment")
+    if not candidate.endswith("."):
+        raise ValueError("entry must end with a full stop so the punchline lands")
 
 
 def main() -> None:
